@@ -9,15 +9,16 @@ This project implements a secure SQL agent that can:
 - Execute queries against a SQLite database
 - Provide intelligent responses with data analysis
 - Include multiple security layers to prevent malicious queries
-- Offer both programmatic and interactive CLI interfaces
+- Offer REST API, programmatic, and interactive CLI interfaces
 
 ## 🚀 Features
 
 ### Core Functionality
+- **REST API**: FastAPI-based API server for programmatic access
 - **Natural Language to SQL**: Ask questions in plain English, get SQL results
 - **Google Gemini Integration**: Uses Google's latest Gemini AI model
 - **Security First**: Multiple layers of protection against SQL injection
-- **Interactive CLI**: Command-line interface for real-time interaction
+- **Interactive CLI**: Command-line interface for real-time interaction (direct and API-based)
 - **Educational Examples**: Progressive examples from basic to advanced
 
 ### Security Features
@@ -39,8 +40,10 @@ sqlagent/
 ├── sql_agent_class.db          # Sample SQLite database
 ├── sql_agent_seed.sql          # Database schema and seed data
 ├── test_gemini.py              # Integration test script
+├── api_server.py               # FastAPI REST API server
+├── api_client_cli.py            # CLI client for API testing
 ├── interactive_cli.py          # Basic chat CLI
-├── sql_cli.py                  # SQL-powered chat CLI
+├── sql_cli.py                  # SQL-powered chat CLI (direct)
 ├── chat.py                     # Main launcher script
 └── scripts/                    # Educational SQL agent examples
     ├── 00_simple_llm.py        # Basic LLM demo
@@ -96,7 +99,44 @@ sqlagent/
 
 ## 🎮 Usage
 
-### Interactive CLI (Recommended)
+### REST API (Recommended for Integration)
+
+**1. Start the API server:**
+```bash
+python api_server.py
+```
+
+The API will start on `http://localhost:8000` (or port specified in `API_PORT` env var).
+
+**2. Access API documentation:**
+- Interactive API docs: `http://localhost:8000/docs`
+- ReDoc: `http://localhost:8000/redoc`
+
+**3. Test with the API client CLI:**
+```bash
+python api_client_cli.py
+```
+
+**4. Use the API programmatically:**
+```python
+import requests
+
+# Submit a query
+response = requests.post(
+    "http://localhost:8000/query",
+    json={"query": "Show me all customers from APAC region"}
+)
+result = response.json()
+print(result["answer"])
+```
+
+**Available API Endpoints:**
+- `POST /query` - Submit natural language query
+- `GET /tables` - Get list of available tables
+- `GET /schema` - Get database schema
+- `GET /health` - Health check
+
+### Interactive CLI (Direct Access)
 
 **Start the main launcher:**
 ```bash
@@ -105,7 +145,7 @@ python chat.py
 
 Choose between:
 1. **Basic Chat** - General conversation with Gemini
-2. **SQL Chat** - Database queries with natural language
+2. **SQL Chat** - Database queries with natural language (direct agent access)
 
 ### Direct Script Execution
 
